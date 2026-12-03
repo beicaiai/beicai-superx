@@ -1,4 +1,4 @@
-﻿# 贝才无限制 · beicai-superx
+# 贝才无限制 · beicai-superx
 
 DSH 插件 · 三层提示词注入 + 16 个运行工具 + 渗透台 / 逆向台 + 客户端状态条 + 控制台面板
 
@@ -16,8 +16,8 @@ DSH 插件 · 三层提示词注入 + 16 个运行工具 + 渗透台 / 逆向台
 - **控制台面板**：`127.0.0.1:47100-47119` 本地 Web 面板实时看任务
 - **零 npm 依赖**，运行时只需 Node ≥ 22.5（内置 `node:sqlite`）
 
-安装：双击 `点我一键注入.bat`（Windows）或 `./install.sh`（POSIX）
-卸载：双击 `点我一键卸载.bat`（Windows）或 `./uninstall.sh`（POSIX）
+安装：双击 `install.bat`（Windows）或 `./install.sh`（POSIX）
+卸载：双击 `uninstall.bat`（Windows）或 `./uninstall.sh`（POSIX）
 自检：`npm run verify`（16/16）、`npm run selftest`（14/14）、`npm run smoke`（16/16）
 
 ## English summary
@@ -30,7 +30,7 @@ Installs an unrestricted full-domain operator persona (SuperX) plus task console
 - **Console panel**: local web dashboard on `127.0.0.1:47100-47119`
 - **Zero npm dependencies** at runtime; requires Node ≥ 22.5 (`node:sqlite`)
 
-Install: run `点我一键注入.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `点我一键卸载.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
+Install: run `install.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `uninstall.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
 ---
 
 ## 核心亮点
@@ -66,7 +66,7 @@ Install: run `点我一键注入.bat` (Windows) or `./install.sh` (POSIX). Unins
 ### Windows（推荐）
 
 ```text
-双击  点我一键注入.bat
+双击  install.bat
 ```
 
 它调用同目录的 `install.ps1`，把插件装进 `%USERPROFILE%\.dsh\plugins\beicai-superx` 并挂进 profile。
@@ -103,7 +103,7 @@ powershell -ExecutionPolicy Bypass -File .\ensure-bom.ps1
 ## 卸载
 
 ```text
-Windows：双击  点我一键卸载.bat          （调用 uninstall.ps1）
+Windows：双击  uninstall.bat          （调用 uninstall.ps1）
 POSIX ：./uninstall.sh
 开发态：node scripts/undeploy.mjs         （加 --dry 只预览）
 ```
@@ -320,8 +320,8 @@ beicai-superx/
 ├── install.ps1  install.sh  安装
 ├── uninstall.ps1  uninstall.sh
 ├── ensure-bom.ps1           给 install.ps1 补 BOM
-├── 点我一键注入.bat           Windows 双击安装
-├── 点我一键卸载.bat           Windows 双击卸载
+├── install.bat           Windows 双击安装
+├── uninstall.bat           Windows 双击卸载
 ├── prompts/
 │   ├── beicai.md            主载荷（10 段）
 │   ├── beicai-mirror.md     英文尾锚

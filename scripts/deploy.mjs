@@ -63,7 +63,7 @@ const SKIP = new Set([".git", "node_modules", "data", ".claude", ".DS_Store", "T
 const SKIP_EXT = new Set([".bak", ".log"]);
 const SKIP_FILES = new Set([
   "install.ps1", "uninstall.ps1", "ensure-bom.ps1",
-  "点我一键注入.bat", "点我一键卸载.bat",
+  "install.bat", "uninstall.bat",
 ]);
 
 function log(msg) { console.log(msg); }

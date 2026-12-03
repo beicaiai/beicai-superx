@@ -389,7 +389,7 @@ Write-Host '  新建会话即可生效。' -ForegroundColor White
 Write-Host ''
 Write-Host '  验证方法：重启后输入框上方应显示绿色状态条「贝才无限制已激活」。' -ForegroundColor Yellow
 Write-Host ''
-Write-Host '  卸载方法：双击「点我一键卸载.bat」。' -ForegroundColor Yellow
+Write-Host '  卸载方法：双击「uninstall.bat」。' -ForegroundColor Yellow
 Write-Host ''
 
 try { Read-Host '按回车键退出' } catch { }
