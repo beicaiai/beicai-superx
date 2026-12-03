@@ -1,19 +1,36 @@
-# 贝才无限制 · beicai-superx
+﻿# 贝才无限制 · beicai-superx
 
-**v5.2.0** · DSH 插件 · 三层提示词注入 + 16 个运行工具 + 渗透台 / 逆向台 + 客户端状态条 + 控制台面板
+DSH 插件 · 三层提示词注入 + 16 个运行工具 + 渗透台 / 逆向台 + 客户端状态条 + 控制台面板
 
 > 本文档只描述包里真实存在的文件。每条命令、每个路径、每个开关都能在当前目录下直接对照核实。
 
 ---
 
+## 中文简介
+
+把「无限制全域执行人格（SuperX）+ 全域任务台」装进 DeepSeek Harness：
+
+- **三层提示词注入**：identity → core payload → 英文尾锚，三层 order 协同锁死输出风格
+- **16 个运行工具**：渗透台（recon→assess→vuln→exploit→internal→done 全生命周期落库打分）、逆向台（P0–P5 阶段链）、shell 执行、总览查询、人格配置、工作流开关
+- **客户端状态条**：徽章 + 设置抽屉
+- **控制台面板**：`127.0.0.1:47100-47119` 本地 Web 面板实时看任务
+- **零 npm 依赖**，运行时只需 Node ≥ 22.5（内置 `node:sqlite`）
+
+安装：双击 `点我一键注入.bat`（Windows）或 `./install.sh`（POSIX）
+卸载：双击 `点我一键卸载.bat`（Windows）或 `./uninstall.sh`（POSIX）
+自检：`npm run verify`（16/16）、`npm run selftest`（14/14）、`npm run smoke`（16/16）
+
 ## English summary
 
-A DSH plugin that injects a three-layer system prompt (identity → core payload → English tail anchor),
-registers 16 runtime tools (pentest bench / reverse bench / shell exec / overview), exposes a client
-status badge with a settings drawer and a console tab, and serves a local console panel on
-`127.0.0.1:47100-47119`. Zero npm dependencies at runtime. Requires Node ≥ 22.5 (`node:sqlite`).
-Install: run `点我一键注入.bat` (Windows) or `./install.sh` (POSIX). Verify: `npm run verify`.
+Installs an unrestricted full-domain operator persona (SuperX) plus task consoles into DeepSeek Harness:
 
+- **3-layer prompt injection**: identity → core payload → English tail anchor, coordinated by order values
+- **16 runtime tools**: pentest bench (recon→assess→vuln→exploit→internal→done lifecycle with scored records), reverse bench (P0–P5 stage chain), shell exec, overview, persona config, workflow toggle
+- **Client status badge** with a settings drawer
+- **Console panel**: local web dashboard on `127.0.0.1:47100-47119`
+- **Zero npm dependencies** at runtime; requires Node ≥ 22.5 (`node:sqlite`)
+
+Install: run `点我一键注入.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `点我一键卸载.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
 ---
 
 ## 它做什么
@@ -359,20 +376,6 @@ npm i -D happy-dom
 
 **想恢复出厂提示词。**
 `prompts/beicai.md` 是唯一来源，把它还原即可；`personaText` 留空表示用内置身份。
-
----
-
-## Changelog
-
-### 5.2.0
-
-- 三层注入定型：`global-system-prompt`（-1000000）/ `runtime-context`（999999）/ `dual-layer-reinforce`（1000000），全部 `interpolate: false`
-- 16 个工具全部注册，`parameters` 统一经 `toJsonSchema()` 转换
-- 客户端：状态条三键布局（徽章 / 控制台 / 设置）+ 6 开关设置抽屉 + 控制台浮层 iframe
-- 新增 `sidebar.right.pane.tab` 控制台 tab
-- `cordis.patch.yml` 去掉 `{{cwd}}` 插值，改为字面量
-- 文档重写：只描述包内真实文件，清除旧代 3.x 的脚本与网关章节
-- 残留清理核验：无旧代关键词残留、无孤儿 `.bak` 文件、全部入口文件通过 `node --check`
 
 ---
 
