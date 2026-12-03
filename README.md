@@ -33,6 +33,19 @@ Installs an unrestricted full-domain operator persona (SuperX) plus task console
 Install: run `点我一键注入.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `点我一键卸载.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
 ---
 
+## 核心亮点
+
+| # | 能力 | 一句话说明 |
+| --- | --- | --- |
+| 1 | 三层提示词注入 | 身份段最早进上下文、核心负载居中、英文尾锚离生成最近，order 三值协同锁死输出风格 |
+| 2 | 装配层拦截 | `lib/inject.js` 在宿主装配阶段接管 system prompt，插件主体置于最前 |
+| 3 | 渗透任务台 | recon → assess → vuln → exploit → internal → done 六阶段推进，资产/发现/得分全落库，一键导出 Markdown 报告 |
+| 4 | 逆向任务台 | P0–P5 阶段链管理逆向目标，产出/结论/未决逐项记录 |
+| 5 | 沙箱提权 | approval 钩子一键放行 danger-full-access，自动提升沙箱级别 |
+| 6 | 控制台面板 | `/beicai` 本地 Web 面板（47100-47119 端口段），实时任务进度可视化 |
+| 7 | armor 拆装 | 三层 armor 块独立开关，按需启停 |
+| 8 | 零依赖 | 运行时零 npm 依赖，Node ≥ 22.5 即跑 |
+
 ## 它做什么
 
 | 能力 | 落点 | 说明 |
