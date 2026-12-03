@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贝才控制台</title>
+<link rel="stylesheet" href="/beicai/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">贝才<span>渗透 / 逆向 控制台</span></div>
+    <nav id="nav">
+      <button data-view="dash" class="on">总览</button>
+      <button data-view="pentest">渗透台</button>
+      <button data-view="reverse">逆向台</button>
+      <button data-view="events">活动流</button>
+    </nav>
+    <div class="foot">
+      <div class="conn" id="conn">● 连接中</div>
+      <a href="/" class="back">← 回宿主</a>
+    </div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="/beicai/app.js"></script>
+</body>
+</html>

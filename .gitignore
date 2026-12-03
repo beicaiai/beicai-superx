@@ -1,0 +1,8 @@
+# 运行时数据（含测试状态，不入库）
+node_modules/
+data/
+.testhome*/
+*.log
+*.bak
+.DS_Store
+Thumbs.db

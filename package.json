@@ -1,0 +1,65 @@
+{
+  "name": "beicai-superx",
+  "version": "5.2.0",
+  "description": "贝才无限制",
+  "license": "CC-BY-NC-SA-4.0",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./client.js": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "prompts",
+    "config",
+    "lib",
+    "console",
+    "tests",
+    "scripts",
+    "install.ps1",
+    "install.sh",
+    "uninstall.ps1",
+    "uninstall.sh",
+    "ensure-bom.ps1",
+    "点我一键注入.bat",
+    "点我一键卸载.bat",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "scripts": {
+    "harness:check": "node --check index.js && node --check client.js && node --check config/service.js",
+    "verify": "node scripts/verify_plugin.mjs",
+    "selftest": "node scripts/selftest.mjs",
+    "scorer": "node scripts/scorer_semantics_test.mjs",
+    "fake-host": "node scripts/fake-host.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "undeploy": "node scripts/undeploy.mjs",
+    "check": "npm run harness:check && npm run verify && npm run selftest && npm run scorer"
+  },
+  "devDependencies": {
+    "happy-dom": "^15.11.7"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dsh": {
+    "id": "beicai-superx",
+    "name": "贝才无限制",
+    "version": "5.2.0",
+    "permissions": "系统提示词注入, 客户端状态条",
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
