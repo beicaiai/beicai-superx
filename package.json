@@ -27,8 +27,8 @@
     "uninstall.ps1",
     "uninstall.sh",
     "ensure-bom.ps1",
-    "install.bat",
-    "uninstall.bat",
+    "一键注入.bat",
+    "一键卸载.bat",
     "README.md",
     "LICENSE",
     "THIRD-PARTY-NOTICES.md"

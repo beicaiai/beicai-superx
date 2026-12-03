@@ -158,7 +158,7 @@ if (Test-Path $destDir) {
 # 安装脚本自身与 .git 元数据（robocopy 是 Windows 自带工具，稳定可靠）
 robocopy $srcDir $destDir /E /NFL /NDL /NJH /NJS /NC /NS `
     /XD .git `
-    /XF install.ps1 uninstall.ps1 install.bat | Out-Null
+    /XF install.ps1 uninstall.ps1 一键注入.bat | Out-Null
 # robocopy 退出码 0-7 均表示成功（0=无文件复制，1=有文件复制）
 if ($LASTEXITCODE -ge 8) {
     Write-Err "复制失败（robocopy 退出码 $LASTEXITCODE）"
@@ -389,7 +389,7 @@ Write-Host '  新建会话即可生效。' -ForegroundColor White
 Write-Host ''
 Write-Host '  验证方法：重启后输入框上方应显示绿色状态条「贝才无限制已激活」。' -ForegroundColor Yellow
 Write-Host ''
-Write-Host '  卸载方法：双击「uninstall.bat」。' -ForegroundColor Yellow
+Write-Host '  卸载方法：双击「一键卸载.bat」。' -ForegroundColor Yellow
 Write-Host ''
 
 try { Read-Host '按回车键退出' } catch { }

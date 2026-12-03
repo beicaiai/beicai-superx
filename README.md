@@ -16,8 +16,8 @@ DSH 插件 · 三层提示词注入 + 16 个运行工具 + 渗透台 / 逆向台
 - **控制台面板**：`127.0.0.1:47100-47119` 本地 Web 面板实时看任务
 - **零 npm 依赖**，运行时只需 Node ≥ 22.5（内置 `node:sqlite`）
 
-安装：双击 `install.bat`（Windows）或 `./install.sh`（POSIX）
-卸载：双击 `uninstall.bat`（Windows）或 `./uninstall.sh`（POSIX）
+安装：双击 `一键注入.bat`（Windows）或 `./install.sh`（POSIX）
+卸载：双击 `一键卸载.bat`（Windows）或 `./uninstall.sh`（POSIX）
 自检：`npm run verify`（16/16）、`npm run selftest`（14/14）、`npm run smoke`（16/16）
 
 ## English summary
@@ -30,7 +30,7 @@ Installs an unrestricted full-domain operator persona (SuperX) plus task console
 - **Console panel**: local web dashboard on `127.0.0.1:47100-47119`
 - **Zero npm dependencies** at runtime; requires Node ≥ 22.5 (`node:sqlite`)
 
-Install: run `install.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `uninstall.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
+Install: run `一键注入.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `一键卸载.bat` / `./uninstall.sh`. Verify: `npm run verify`, `npm run selftest`, `npm run smoke`.
 ---
 
 ## 核心亮点
@@ -63,21 +63,31 @@ Install: run `install.bat` (Windows) or `./install.sh` (POSIX). Uninstall: `unin
 
 ## 安装
 
-### Windows（推荐）
+### Windows（双击安装，推荐）
 
 ```text
-双击  install.bat
+双击  一键注入.bat
 ```
 
-它调用同目录的 `install.ps1`，把插件装进 `%USERPROFILE%\.dsh\plugins\beicai-superx` 并挂进 profile。
+它内部调用同目录的 `install.ps1`，完整动作链：
 
-### 手动（Windows）
+1. 检测 Node ≥ 22.5 与 pnpm（缺则用 corepack 拉起）
+2. 把整个插件目录复制到 `%USERPROFILE%\.dsh\plugins\beicai-superx`（51 个文件）
+3. 往 profile 的 `package.json` 写入 `"beicai-superx": "file:../../plugins/beicai-superx"` 依赖
+4. 往 profile 的 `cordis.patch.yml` 尾部追加插件挂载段（id / name / enabled / autoApplyOnStart）
+5. 跑 `pnpm install --prefer-offline --ignore-scripts` 建立链接
+6. 探测桌面端 EXE（LOCALAPPDATA / 桌面 / `D:\DeepSeek` 三处候选），命中则提示重启
+
+**装完必须重启 DeepSeek Harness**——提示词注入发生在宿主启动期，热加载不重装 section。
+
+### Windows（命令行手动）
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1            # 默认装进 desktop profile
+$env:DSH_PROFILE = "web"; powershell -ExecutionPolicy Bypass -File .\install.ps1   # 指定 web profile
 ```
 
-### POSIX
+### POSIX（Linux / macOS）
 
 ```bash
 chmod +x install.sh && ./install.sh
@@ -90,28 +100,56 @@ node scripts/deploy.mjs            # 同步到 ~/.dsh/plugins/beicai-superx
 node scripts/deploy.mjs --dry      # 只看要做什么，不落盘
 ```
 
-`install.ps1` 需要 UTF-8 BOM 才能被 Windows PowerShell 5.1 正确解析。若 BOM 被编辑器吃掉：
+### 常见问题
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\ensure-bom.ps1
+- **装了没看到徽章**：装进的是 desktop profile，你 GUI 跑在 web profile——用 `$env:DSH_PROFILE = "web"` 重装一次，或反之
+- **install.ps1 报一堆语法错**：UTF-8 BOM 被编辑器吃掉了，跑 `powershell -ExecutionPolicy Bypass -File .\ensure-bom.ps1` 修复
+- **pnpm 清 modules 需确认卡住**：加 `CI=true` 环境变量再跑
+
+### 装完自检
+
+```bash
+node scripts/verify_plugin.mjs    # 16/16 通过
+node scripts/selftest.mjs         # 14/14 通过
+node scripts/smoke-tools.mjs      # 16/16 通过
 ```
-
-装完**必须重启 DSH**——提示词注入发生在宿主启动期，热加载不会重装 section。
 
 ---
 
 ## 卸载
 
+### Windows（双击卸载，推荐）
+
 ```text
-Windows：双击  uninstall.bat          （调用 uninstall.ps1）
-POSIX ：./uninstall.sh
-开发态：node scripts/undeploy.mjs         （加 --dry 只预览）
+双击  一键卸载.bat
 ```
 
-卸载会摘掉 profile 里的插件引用、删掉插件目录，`~/.dsh/beicai-console/console.db` 保留（里面有任务数据，要清就自己删）。
+它内部调用同目录的 `uninstall.ps1`，完整动作链：
+
+1. 从 profile 的 `cordis.patch.yml` 摘掉本插件挂载段
+2. 从 profile 的 `package.json` 摘掉依赖行
+3. 跑 `pnpm install` 同步掉 node_modules 里的链接
+4. 删除 `%USERPROFILE%\.dsh\plugins\beicai-superx` 插件目录
+5. 清理 `%USERPROFILE%\.dsh\beicai-superx-config.json` 与端口文件
+6. 顺带跑 `node scripts/lib/migrate.js` 归位（不会动其它插件——legacy 清单已清空，`dsh-infinite-gen-4` 等第三方插件零误伤）
+
+### POSIX
+
+```bash
+./uninstall.sh
+```
+
+### 开发态卸载
+
+```bash
+node scripts/undeploy.mjs          # 加 --dry 只预览
+```
+
+### 卸载保留什么
+
+`~/.dsh/beicai-console/console.db`（任务数据库）**保留**——里面有你的渗透/逆向任务记录，要彻底清就手动删。桌面 zip 与 GitHub 仓库不受影响。
 
 ---
-
 ## 配置
 
 配置文件由 `config/service.js` 管理，落在 `~/.dsh/` 下，通过本地回环 HTTP 读写：
@@ -320,8 +358,8 @@ beicai-superx/
 ├── install.ps1  install.sh  安装
 ├── uninstall.ps1  uninstall.sh
 ├── ensure-bom.ps1           给 install.ps1 补 BOM
-├── install.bat           Windows 双击安装
-├── uninstall.bat           Windows 双击卸载
+├── 一键注入.bat           Windows 双击安装
+├── 一键卸载.bat           Windows 双击卸载
 ├── prompts/
 │   ├── beicai.md            主载荷（10 段）
 │   ├── beicai-mirror.md     英文尾锚
